@@ -285,3 +285,24 @@ ul.legend { padding: 0; }
 .transcript { margin-top: 0.8rem; font-size: 0.95rem; }
 .transcript summary { cursor: pointer; font-weight: 600; color: var(--accent); }
 .transcript p { margin: 0.6rem 0 0; color: var(--ink-2); }
+
+/* Home */
+.hero-grid { display: grid; gap: clamp(1.5rem, 4vw, 3rem); align-items: center; }
+@media (min-width: 960px) { .hero-grid { grid-template-columns: 1.1fr 1fr; } }
+.hero-grid h1 { font-size: clamp(1.9rem, 1.3rem + 2vw, 2.8rem); }
+.hero-video { margin: 0; }
+.hero-video figcaption { font-size: var(--step--1); color: var(--ink-2); margin-top: 0.5rem; }
+.steps-cards { list-style: none; padding: 0; margin: 1.2rem 0 0; display: grid; gap: var(--space); grid-template-columns: repeat(auto-fit, minmax(min(100%, 16rem), 1fr)); }
+.link-card { display: block; height: 100%; text-decoration: none; color: inherit; transition: border-color 0.15s, box-shadow 0.15s; }
+.link-card:hover, .link-card:focus-visible { border-color: var(--accent); box-shadow: 0 2px 10px rgba(13, 92, 99, 0.12); }
+.link-card h3 { color: var(--accent-ink); }
+.link-card p { color: var(--ink-2); margin-bottom: 0; }
+.link-card .eyebrow { margin-bottom: 0.4rem; }
+.step-n { display: grid; place-items: center; width: 1.8rem; height: 1.8rem; border-radius: 50%; background: var(--accent); color: #fff; font-weight: 700; font-size: 0.9rem; margin-bottom: 0.6rem; }
+.home-bar { margin: 1.4rem 0 1rem; }
+.home-bar .stack.tall { height: 2.4rem; }
+.home-bar .seg { font-size: 0.9rem; }
+.profile-mini .profile-card { border-top-width: 4px; padding-top: 0.6rem; }
+.profile-mini h3 { font-size: 1rem; margin: 0 0 0.25rem; }
+.profile-mini p { margin: 0; font-size: 0.93rem; color: var(--ink-2); }
+.home-about p:last-child { margin-bottom: 0; display: flex; gap: 1.2rem; flex-wrap: wrap; }
