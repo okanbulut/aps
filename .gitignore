@@ -1,0 +1,14 @@
+# Never commit respondent-level data
+*.csv
+!data/*.csv
+!assets/**/*.csv
+*.xlsx
+*.docx
+*.pptx
+__pycache__/
+.pytest_cache/
+node_modules/
+test-results/
+playwright-report/
+/work/
+.DS_Store
