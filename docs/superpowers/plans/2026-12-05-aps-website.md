@@ -17,7 +17,7 @@
 - Team = 8 people (Surina He excluded).
 - All internal links relative (site is served under `/aps/`).
 - Fonts: Archivo only (self-hosted woff2 from `Fonts/Archivo`). FSC soft tones `#eeeeee #cfe5e6 #c1d9f7 #dee2f5`.
-- Profile order and colours fixed everywhere: P1 Broadly low `#B4462F`, P2 Near-average (social weakness) `#D99A2B`, P3 Broadly high `#2C7BB6`, P4 Very high `#1B3A5C` (check colour-blind safety in Task 2; adjust once, then frozen in `assets/css/tokens.css` and `assets/js/profiles.js`).
+- Profile order and colours fixed everywhere: P1 Broadly low `#b5482a`, P2 Near-average (social weakness) `#c08a1c`, P3 Broadly high `#3b7dbb`, P4 Very high `#1c3354` (check colour-blind safety in Task 2; adjust once, then frozen in `assets/css/tokens.css` and `assets/js/profiles.js`).
 - Dashboard estimates: weight `SPFWT0`; replicate weights `SPFWT1..80` with Fay's method; minimum 30 unweighted respondents per cell.
 - WCAG 2.1 AA; no autoplay.
 
