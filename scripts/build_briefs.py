@@ -34,7 +34,7 @@ TAIL = '''</main>
 
 def canada_bar():
     v = PROFILE_ROWS[0][1:]
-    segs = "".join(f'<span class="seg p{i+1}" style="width:{x}%">{x}%</span>' for i, x in enumerate(v))
+    segs = "".join(f'<span class="seg p{i+1}" style="width:{x}%"><span>{x}%</span></span>' for i, x in enumerate(v))
     label = ", ".join(f"{n} {x}%" for n, x in zip(NAMES, v))
     return ('<figure class="brief-fig"><figcaption>APS profiles among Canadian adults (%)</figcaption>' + legend()
             + f'<div class="sbars"><div class="srow"><span class="stack tall" role="img" aria-label="Canada: {label}">{segs}</span></div></div>'

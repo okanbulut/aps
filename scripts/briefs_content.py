@@ -14,7 +14,7 @@ def legend():
 def stacked_countries():
     rows = []
     for c, *v in PROFILE_ROWS:
-        segs = "".join(f'<span class="seg p{i+1}" style="width:{x}%">{x:.0f}</span>' for i, x in enumerate(v))
+        segs = "".join(f'<span class="seg p{i+1}" style="width:{x}%"><span>{x:.0f}</span></span>' for i, x in enumerate(v))
         label = ", ".join(f"{n} {x}%" for n, x in zip(NAMES, v))
         rows.append(f'<div class="srow{" hl" if c == "Canada" else ""}"><span class="lab">{c}</span>'
                     f'<span class="stack" role="img" aria-label="{c}: {label}">{segs}</span></div>')

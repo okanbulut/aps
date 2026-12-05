@@ -47,7 +47,11 @@ export function figure(el, spec) {
     const node = spec.draw(chart);
     if (spec.label) node.setAttribute("aria-label", spec.label);
     node.setAttribute("role", "img");
+    // Plot labels its inner groups; inside role="img" those labels are not allowed and not read.
+    node.querySelectorAll("g[aria-label], g[aria-description]").forEach((g) => { g.removeAttribute("aria-label"); g.removeAttribute("aria-description"); });
     chart.append(node);
+    // Let keyboard users scroll a chart that is wider than the screen.
+    if (chart.scrollWidth > chart.clientWidth + 1) { chart.tabIndex = 0; chart.setAttribute("aria-label", "Chart, scrolls sideways"); } else chart.removeAttribute("tabindex");
   };
   draw();
   let last = chart.clientWidth;

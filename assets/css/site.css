@@ -60,6 +60,7 @@ h3 { font-size: var(--step-1); margin-top: 1.6em; }
 p, ul, ol { margin: 0 0 1em; }
 li + li { margin-top: 0.35em; }
 .small { font-size: var(--step--1); color: var(--ink-3); }
+blockquote .small, .callout .small { color: var(--ink-2); }
 .lede { font-size: var(--step-1); line-height: 1.45; color: var(--ink-2); max-width: none; }
 .eyebrow { font-size: var(--step--1); letter-spacing: 0.08em; text-transform: uppercase; color: var(--accent); font-weight: 600; margin-bottom: 0.6em; }
 
@@ -236,7 +237,8 @@ ul.legend { padding: 0; }
 .stack { display: flex; height: 1.35rem; border-radius: 2px; overflow: hidden; }
 .stack.tall { height: 2rem; }
 .seg { color: #fff; font-size: 0.78rem; font-weight: 600; display: flex; align-items: center; justify-content: center; white-space: nowrap; overflow: hidden; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
-.seg.p1 { background: var(--p1); } .seg.p2 { background: var(--p2); color: var(--ink); } .seg.p3 { background: var(--p3); } .seg.p4 { background: var(--p4); }
+.seg.p1 { background: var(--p1); } .seg.p2 { background: var(--p2); color: var(--ink); } .seg.p3 { background: var(--p3); }
+.seg.p3 span { background: rgba(255,255,255,0.92); color: var(--ink); padding: 0 0.25em; border-radius: 2px; line-height: 1.3; } .seg.p4 { background: var(--p4); }
 .hbars { display: grid; gap: 0.35rem; }
 .hrow { display: grid; grid-template-columns: minmax(8rem, 17rem) 1fr 3.6rem; gap: 0.6rem; align-items: center; font-size: 0.88rem; }
 .hrow .bar { background: var(--tint-grey); height: 0.95rem; border-radius: 2px; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
