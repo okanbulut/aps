@@ -39,7 +39,7 @@ const renderers = {
       name: "profile-indicator-means", legend: true, label: "Dot plot of mean scores on eleven APS indicators for each profile",
       draw: (c) => Plot.plot({
         width: width(c), style, marginLeft: width(c) < 560 ? 170 : 290, marginRight: 16, height: 40 + order.length * 34,
-        x: { label: "Mean indicator score (international metric, 0 = average)", labelAnchor: "center", labelArrow: "none", grid: true }, marginBottom: 40,
+        x: { label: "Mean indicator score (common international metric)", labelAnchor: "center", labelArrow: "none", grid: true }, marginBottom: 40,
         y: { label: null, domain: order },
         color: profileColour,
         marks: [

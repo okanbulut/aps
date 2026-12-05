@@ -4,11 +4,14 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Comparative Dashboard · APS profiles</title>
-  <meta name="description" content="Findings from a Future Skills Centre research project on adaptive problem solving (APS) profiles among adults in Canada and five comparison countries, and APS demand in Canadian job postings.">
+  <meta name="description" content="Interactive dashboard comparing adaptive problem solving profiles across Canada, Finland, Germany, Japan, Norway and the United Kingdom.">
   <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
   <link rel="preload" href="assets/fonts/archivo-var.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="assets/css/site.css">
   <script src="assets/js/site.js" defer></script>
+  <script src="assets/js/vendor/d3.v7.min.js" defer></script>
+  <script src="assets/js/vendor/plot.0.6.19.umd.min.js" defer></script>
+  <script type="module" src="assets/js/dashboard.js"></script>
 </head>
 <body>
 <!-- header:start -->
@@ -36,7 +39,70 @@
 </header>
 <!-- header:end -->
 <main id="main">
-  <div class="wrap page-head"><h1>Comparative Dashboard</h1><p class="lede">Coming soon.</p></div>
+  <div class="wrap wide page-head">
+    <p class="eyebrow">Comparative Dashboard</p>
+    <h1>Explore APS profiles across six countries</h1>
+    <p class="lede">Compare how adults in Canada, Finland, Germany, Japan, Norway and the United Kingdom fall into the four APS profiles, what each profile looks like, who belongs to it and how it relates to literacy and numeracy.</p>
+    <nav class="toc" aria-label="Dashboard views"><a href="#countries">1. Profiles across countries</a> · <a href="#indicators">2. What each profile looks like</a> · <a href="#groups">3. Who is in each profile</a> · <a href="#skills">4. Skills by profile</a> · <a href="#about-data">About the data</a></nav>
+  </div>
+  <noscript><div class="wrap wide"><div class="callout grey"><p>The dashboard needs JavaScript. The underlying summary tables are available as JSON files: <a href="data/shares_country.json">profile shares</a>, <a href="data/indicators.json">indicator means</a>, <a href="data/groups.json">profiles by group</a> and <a href="data/skills.json">skills by profile</a>.</p></div></div></noscript>
+
+  <section class="wrap wide" id="countries">
+    <h2 style="margin-top:0">1. Profiles across countries</h2>
+    <p>The broadly high profile is the largest in every country. Canada has the largest near average share and the smallest very high share of the six.</p>
+    <figure class="chart-figure">
+      <figcaption>Share of adults in each APS profile (%)</figcaption>
+      <div id="v-countries"><p class="small">Loading…</p></div>
+      <p class="chart-note">Hover a bar for the 95% confidence interval.</p>
+    </figure>
+  </section>
+
+  <section class="wrap wide" id="indicators">
+    <h2>2. What each profile looks like</h2>
+    <p>Each dot is a profile's average score on one of the eleven APS indicators. Profiles differ in level, but also in shape: look at the social indicator for the near average profile, or searching and digital for the very high profile.</p>
+    <figure class="chart-figure">
+      <figcaption>Mean APS indicator scores by profile</figcaption>
+      <div class="controls"><label for="ind-country">Country<select id="ind-country"></select></label></div>
+      <div id="v-indicators"><p class="small">Loading…</p></div>
+    </figure>
+  </section>
+
+  <section class="wrap wide" id="groups">
+    <h2>3. Who is in each profile</h2>
+    <p>Choose a country and a characteristic to see how the profile mix differs between groups of adults.</p>
+    <figure class="chart-figure">
+      <figcaption>Profile mix within groups of adults (%)</figcaption>
+      <div class="controls">
+        <label for="grp-country">Country<select id="grp-country"></select></label>
+        <label for="grp-variable">Characteristic<select id="grp-variable"></select></label>
+      </div>
+      <div id="v-groups" aria-live="polite"><p class="small">Loading…</p></div>
+      <p class="chart-note" id="grp-note"></p>
+    </figure>
+  </section>
+
+  <section class="wrap wide" id="skills">
+    <h2>4. Skills by profile</h2>
+    <p>Average literacy, numeracy and overall APS scores for adults in each profile. Lines show 95% confidence intervals.</p>
+    <figure class="chart-figure">
+      <figcaption>Mean scores by APS profile and country</figcaption>
+      <div class="controls"><label for="sk-domain">Skill<select id="sk-domain"></select></label></div>
+      <div id="v-skills"><p class="small">Loading…</p></div>
+    </figure>
+  </section>
+
+  <section class="wrap wide" id="about-data">
+    <h2>About the data</h2>
+    <ul>
+      <li><strong>Who is included:</strong> 10,854 adults aged 16 to 65 from PIAAC Cycle 2 (2022 to 2023) who had scores on all eleven APS indicators: Canada 3,717, Finland 1,297, Germany 1,369, Japan 1,794, Norway 1,099 and the United Kingdom 1,578. About a third of all respondents, mostly because each adult took only part of the APS test.</li>
+      <li><strong>How shares are estimated:</strong> each adult's probability of belonging to each profile, weighted with the final survey weights, as in the final report. Confidence intervals use the 80 replicate weights (balanced repeated replication with Fay's adjustment, factor 0.3) and, for test scores, all ten plausible values.</li>
+      <li><strong>Small groups:</strong> groups with fewer than 30 respondents are not shown.</li>
+      <li><strong>Missing variables:</strong> some countries did not release some variables in their public-use files: education (Germany, Norway), occupation (Germany), earnings (Finland, Japan) and qualification match (Germany, Norway, United Kingdom).</li>
+      <li><strong>Public and restricted data:</strong> the dashboard uses public-use files for all six countries. Results for Canadian subgroups in the report (for example, Indigenous identity) used restricted-use data and are not available here.</li>
+      <li><strong>Associations only:</strong> differences between groups describe who is in each profile; they do not show causes.</li>
+    </ul>
+    <p class="small">Download the summary data: <a href="data/shares_country.json">profile shares</a> · <a href="data/indicators.json">indicator means</a> · <a href="data/groups.json">profiles by group</a> · <a href="data/skills.json">skills by profile</a> · <a href="data/README.md">method notes</a>. Each chart also offers a CSV download.</p>
+  </section>
 </main>
 <!-- footer:start -->
 <footer class="site-footer">
