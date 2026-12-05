@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="en-CA" class="no-js">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>The study · APS profiles</title>
+  <meta name="description" content="Research questions, data and methods of the APS profiles project: PIAAC Cycle 2 in six countries and 16 million Canadian job postings.">
+  <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="assets/fonts/archivo-var.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="assets/css/site.css">
+  <script src="assets/js/site.js" defer></script>
+</head>
+<body>
+<!-- header:start -->
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="wrap wide header-inner">
+    <a class="brand" href="index.html">
+      <span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+      <span class="brand-text">Adaptive Problem Solving<span>Profiles in Canada's labour market</span></span>
+    </a>
+    <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav">Menu</button>
+    <nav id="site-nav" class="site-nav" aria-label="Main">
+      <ul>
+        <li><a href="index.html">Home</a></li>
+        <li><a href="aps.html">What is APS?</a></li>
+        <li><a href="study.html" aria-current="page">The study</a></li>
+        <li><a href="findings.html">Findings</a></li>
+        <li><a href="dashboard.html">Dashboard</a></li>
+        <li><a href="implications.html">Implications</a></li>
+        <li><a href="briefs.html">Policy briefs</a></li>
+        <li><a href="team.html">Team</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+<!-- header:end -->
+<main id="main">
+  <div class="wrap wide page-head">
+    <p class="eyebrow">The study</p>
+    <h1>How the study was done</h1>
+    <p class="lede">We studied APS as a set of abilities rather than a single score, and linked what Canadian adults can do with what Canadian employers ask for. The work combined international survey data on adults' skills with five years of Canadian job postings.</p>
+  </div>
+
+  <section class="wrap wide">
+    <h2 style="margin-top:0">Why this project</h2>
+    <p>Problem solving is increasingly what the labour market rewards, yet many Canadian adults lack the problem solving skills that modern work demands. Skills policy has mostly focused on literacy and numeracy and has treated problem solving as a single yes or no skill. That hides the different ways adults approach changing problems, and how their abilities fit the demands of their jobs.</p>
+    <p>The project followed four steps: <strong>identify</strong> skill profiles, <strong>compare</strong> them across countries, <strong>evaluate</strong> how they relate to outcomes, and <strong>inform</strong> policy decisions.</p>
+  </section>
+
+  <section class="wrap wide">
+    <h2>Three research questions</h2>
+    <div class="grid three">
+      <div class="card"><p class="eyebrow">RQ1</p><h3>Which APS profiles exist?</h3><p>What distinct APS profiles exist among Canadian adults aged 16 to 65, who belongs to them, and how does Canada compare with peer countries (Germany, United Kingdom) and top performers (Finland, Japan, Norway)?</p></div>
+      <div class="card"><p class="eyebrow">RQ2</p><h3>Do profiles matter for outcomes?</h3><p>To what extent does profile membership predict economic and employment, inclusion, and wellbeing outcomes in Canada?</p></div>
+      <div class="card"><p class="eyebrow">RQ3</p><h3>Where is APS in demand?</h3><p>Which occupations and job contexts in Canada show the greatest demand for APS in online job postings, and how did demand change between 2021 and 2025?</p></div>
+    </div>
+  </section>
+
+  <section class="wrap wide">
+    <h2>Data</h2>
+    <div class="grid two">
+      <div class="card">
+        <h3>PIAAC Cycle 2 (2022 to 2023)</h3>
+        <p>The OECD Survey of Adult Skills tested adults aged 16 to 65 in literacy, numeracy and APS. We used data from six countries. Of 34,710 respondents, 10,854 had scores on all eleven APS indicators and form the analytic sample (3,717 in Canada). Canadian results used restricted-use files accessed through the Research Data Centre at the University of Alberta.</p>
+      </div>
+      <div class="card">
+        <h3>Vicinity Jobs (2021 to 2026)</h3>
+        <p>16,157,569 online job postings in English and French collected across Canada between January 2021 and May 2026, classified by the National Occupational Classification (NOC 2021) and TEER category.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="wrap wide">
+    <h2>Method in plain steps</h2>
+    <ol class="steps">
+      <li><strong>Eleven APS scores per person.</strong> Using the official international item parameters, we scored each adult on eleven indicators: three cognitive, three metacognitive, two information environments, and three contexts (with social environment and social context combined).</li>
+      <li><strong>Finding profiles.</strong> A latent profile analysis grouped adults with similar patterns across the eleven scores. To keep larger countries from dominating, the model was trained on an equal sample of 1,099 adults from each country (6,594 in total) and then applied to all 10,854 adults. We compared three to seven profiles and chose four.</li>
+      <li><strong>Profiles and outcomes.</strong> For Canada, decision trees predicted thirteen outcomes (such as current work situation, problem solving at work, qualification and skills match, income, trust, health and life satisfaction) from APS profile, education and background characteristics.</li>
+      <li><strong>APS demand in job postings.</strong> A large language model labelled 160,384 postings as requiring APS or not, following detailed rules based on the PIAAC definition. A smaller model trained on those labels then labelled every posting. A posting counted only if it showed the worker must respond to changing priorities or environments, manage unpredictability or coordinate shifting goals.</li>
+      <li><strong>Profiles and occupations.</strong> We compared the occupations of Canadian adults in each profile with the share of postings requiring APS in those occupations.</li>
+    </ol>
+  </section>
+
+  <section class="wrap wide">
+    <h2>Limitations</h2>
+    <ul>
+      <li>Profiles were estimated only for adults with scores on all eleven indicators. This is mostly a result of PIAAC's test design, but the analytic sample may still differ from the full population.</li>
+      <li>The outcome models show associations, not causes, and their overall predictive accuracy was modest.</li>
+      <li>Job posting labels were produced by AI models and could not be checked against human coding, so exact percentages may be over or under estimated. Differences between occupations are more reliable than levels.</li>
+      <li>PIAAC respondents and job postings are different populations, so comparisons between them describe occupations, not individual workers.</li>
+      <li>The study points to possible barriers but does not directly measure discrimination, unequal access to opportunities or the effect of interventions.</li>
+    </ul>
+    <p style="margin-top:1.5rem"><a class="arrow-link" href="findings.html">See the findings</a></p>
+  </section>
+</main>
+<!-- footer:start -->
+<footer class="site-footer">
+  <div class="wrap wide footer-grid">
+    <div>
+      <p class="footer-title">Identifying Adaptive Problem-Solving Profiles to Mitigate Systemic Barriers in Canada's Labour Market</p>
+      <p>A research project of the University of Alberta, funded by the Future Skills Centre (FSC) with financial support from the Government of Canada's Future Skills Program.</p>
+      <p class="small">The opinions and interpretations on this website are those of the authors and do not necessarily reflect those of the Future Skills Centre or the Government of Canada.</p>
+      <p class="small"><strong>Cite the report:</strong> Bulut, O., Mazzullo, E., Tan, B., Liu, X., McGee, A., &amp; Marchand, J. (2026). <cite>Identifying adaptive problem-solving profiles to mitigate systemic barriers in Canada's labour market</cite>. Future Skills Centre.</p>
+    </div>
+    <div class="footer-logos">
+      <a href="https://fsc-ccf.ca/" rel="noopener"><img src="assets/img/fsc-logo.png" alt="Future Skills Centre / Centre des Compétences futures" width="215" height="80"></a>
+      <img src="assets/img/canada-wordmark.png" alt="Government of Canada wordmark: Canada" width="150" height="39">
+    </div>
+  </div>
+  <div class="wrap wide footer-base small">
+    <span>© 2026 University of Alberta research team</span>
+    <a href="https://fsc-ccf.ca/engage/piaac-research-projects/" rel="noopener">FSC PIAAC research projects</a>
+  </div>
+</footer>
+<!-- footer:end -->
+</body>
+</html>
