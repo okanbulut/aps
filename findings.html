@@ -4,11 +4,14 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Findings · APS profiles</title>
-  <meta name="description" content="Findings from a Future Skills Centre research project on adaptive problem solving (APS) profiles among adults in Canada and five comparison countries, and APS demand in Canadian job postings.">
+  <meta name="description" content="Four APS profiles across six countries, their links to work and wellbeing outcomes in Canada, and APS demand in Canadian job postings.">
   <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
   <link rel="preload" href="assets/fonts/archivo-var.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="assets/css/site.css">
   <script src="assets/js/site.js" defer></script>
+  <script src="assets/js/vendor/d3.v7.min.js" defer></script>
+  <script src="assets/js/vendor/plot.0.6.19.umd.min.js" defer></script>
+  <script type="module" src="assets/js/findings.js"></script>
 </head>
 <body>
 <!-- header:start -->
@@ -36,7 +39,113 @@
 </header>
 <!-- header:end -->
 <main id="main">
-  <div class="wrap page-head"><h1>Findings</h1><p class="lede">Coming soon.</p></div>
+  <div class="wrap wide page-head">
+    <p class="eyebrow">Findings</p>
+    <h1>What we found</h1>
+    <p class="lede">Four APS profiles emerged across six countries. Profile membership was linked to several work and health outcomes in Canada, and demand for APS in Canadian job postings is uneven across occupations and rose modestly between 2021 and 2025.</p>
+    <nav class="toc" aria-label="On this page"><a href="#profiles">1. Four APS profiles</a> · <a href="#countries">2. Canada and other countries</a> · <a href="#outcomes">3. Profiles and outcomes</a> · <a href="#demand">4. APS demand in job postings</a> · <a href="#alignment">5. Profiles and occupations</a></nav>
+  </div>
+
+  <section class="wrap wide" id="profiles">
+    <h2>1. Four APS profiles</h2>
+    <div class="wrap" style="margin-left:0">
+      <p>We compared models with three to seven profiles and chose four as the best balance of fit, classification quality, group size and interpretability. The profiles differ in overall level and in their pattern of strengths and weaknesses across the eleven indicators.</p>
+      <ul>
+        <li><span class="chip" data-p="P1"><strong>Broadly low</strong></span>: low on all eleven indicators.</li>
+        <li><span class="chip" data-p="P2"><strong>Near average, social weakness</strong></span>: close to average overall, but social APS is a clear weakness. On social problems this group performs much like the broadly low profile.</li>
+        <li><span class="chip" data-p="P3"><strong>Broadly high</strong></span>: high and comparatively flat, with metacognitive and searching strengths.</li>
+        <li><span class="chip" data-p="P4"><strong>Very high</strong></span>: pronounced strengths in searching, digital environments, personal contexts and metacognitive application, with relatively lower cognitive application and physical environment scores.</li>
+      </ul>
+    </div>
+    <figure class="chart-figure">
+      <figcaption>Mean scores of the four profiles on the eleven APS indicators</figcaption>
+      <div data-figure="profile_means"><p class="small">Loading chart…</p></div>
+      <p class="chart-note">Posterior-weighted means across the six countries, each country weighted equally. Scores are on the common international metric, where 0 is the average of the analytic sample. Source: our calculations from PIAAC Cycle 2 public-use files.</p>
+    </figure>
+    <p class="wrap" style="margin-left:0">These patterns show strengths and weaknesses that a single overall score would hide. The study did not test whether profiles predict outcomes better than an overall APS score.</p>
+  </section>
+
+  <section class="wrap wide" id="countries">
+    <h2>2. Canada and other countries</h2>
+    <div class="wrap" style="margin-left:0">
+      <p>We compared Canada with two countries with similar APS performance (Germany and the United Kingdom) and three top performers (Finland, Japan and Norway). The broadly high profile was the largest everywhere. Finland had the largest share in the broadly high profile, Japan in the very high profile and the United Kingdom in the broadly low profile.</p>
+      <p>In Canada, just over half of adults (50.9%) were in the broadly high profile. But Canada had a larger broadly low share (21.7%) than Finland, Japan and Norway, the largest near average share (17.9%) and the smallest very high share (9.5%) of the six countries.</p>
+    </div>
+    <figure class="chart-figure">
+      <figcaption>APS profiles by country (% of adults in the analytic sample)</figcaption>
+      <div data-figure="country_shares"><p class="small">Loading chart…</p></div>
+      <p class="chart-note">Weighted with final survey weights; profile shares are means of posterior probabilities. Source: Bulut et al. (2026), Figure 3. <a href="dashboard.html">Explore these profiles in the dashboard</a>.</p>
+    </figure>
+    <h3>Within Canada</h3>
+    <div class="wrap" style="margin-left:0">
+      <p>Men and women had similar profile distributions. Adults born outside Canada were more often in the broadly low profile than adults born in Canada (25.5% vs 19.4%). Among Indigenous respondents, 28.0% were in the broadly low profile, compared with 20.8% of non-Indigenous respondents, although the shares in the two higher profiles were similar. PIAAC does not cover people living on reserves, so these comparisons should be read with care.</p>
+    </div>
+    <figure class="chart-figure">
+      <figcaption>APS profiles by gender, country of birth and Indigenous identity, Canada (%)</figcaption>
+      <div data-figure="canada_groups"><p class="small">Loading chart…</p></div>
+      <p class="chart-note">Source: Bulut et al. (2026), Figure 4, from PIAAC Cycle 2 restricted-use data for Canada.</p>
+    </figure>
+  </section>
+
+  <section class="wrap wide" id="outcomes">
+    <h2>3. Profiles and outcomes in Canada</h2>
+    <div class="wrap" style="margin-left:0">
+      <p>We used decision trees to predict thirteen economic, inclusion and wellbeing outcomes for 3,717 Canadian adults from APS profile, education and background characteristics. Overall prediction was modest, so these are patterns of association, not causes.</p>
+      <ul>
+        <li>APS profile was among the most important predictors of <strong>simple and complex problem solving at work</strong>, <strong>skills match</strong>, <strong>qualification match</strong>, <strong>current work situation</strong> and <strong>general health</strong>.</li>
+        <li>For simple problem solving at work, the first split in the tree separated the broadly low profile from the other three.</li>
+        <li>APS was not used to predict <strong>employment status</strong>, <strong>life satisfaction</strong> or <strong>social trust</strong>.</li>
+      </ul>
+    </div>
+    <figure class="chart-figure">
+      <figcaption>Importance of each predictor in four work outcome models (APS profile highlighted)</figcaption>
+      <div data-figure="gini"><p class="small">Loading chart…</p></div>
+      <p class="chart-note">Gini importance shows how much a predictor contributed within one fitted tree. It cannot be compared across outcomes and is not a measure of effect size. Source: Bulut et al. (2026), Figure 5.</p>
+    </figure>
+  </section>
+
+  <section class="wrap wide" id="demand">
+    <h2>4. APS demand in Canadian job postings</h2>
+    <div class="wrap" style="margin-left:0">
+      <p>We labelled 16.2 million Canadian job postings (Vicinity Jobs, January 2021 to May 2026) as requiring APS or not, using a large language model to label a sample and a smaller model trained on those labels to label the rest. A posting counted as requiring APS when it showed that the worker must respond to changing priorities or environments, manage unpredictability or juggle shifting goals. Generic mentions of problem solving did not count.</p>
+      <div class="callout grey"><p><strong>Read the levels with care.</strong> The labels were not checked against human coders, so exact percentages may be too high or too low. Differences between occupations and broad trends are more reliable.</p></div>
+      <p>APS demand rises with the skill level of the job. From June 2021 to May 2026, 58.7% of management postings (TEER 0) and 47.5% of postings for jobs that usually need a university degree (TEER 1) required APS, compared with 10.0% of postings for jobs with no formal education requirement (TEER 5). The pattern held for postings of similar length.</p>
+    </div>
+    <div>
+      <figure class="chart-figure">
+        <figcaption>Postings requiring APS by TEER category, June 2021 to May 2026 (%)</figcaption>
+        <div data-figure="teer"><p class="small">Loading chart…</p></div>
+        <p class="chart-note">≈ marks values read from the report's chart. Source: Bulut et al. (2026), Figure 6.</p>
+      </figure>
+      <figure class="chart-figure">
+        <figcaption>Postings requiring APS by broad occupational category, June 2021 to May 2026 (%)</figcaption>
+        <div data-figure="occupation"><p class="small">Loading chart…</p></div>
+        <p class="chart-note">≈ marks values read from the report's chart. Source: Bulut et al. (2026), Figure 7.</p>
+      </figure>
+    </div>
+    <div class="wrap" style="margin-left:0; margin-top:2rem">
+      <p>Demand was highest in natural and applied sciences (48.7%), legislative and senior management (40.6%), business, finance and administration (39.4%) and health (36.8%). It was lowest in trades, transport and equipment (12.5%), manufacturing and utilities (13.7%) and natural resources and agriculture (10.7%). Broad groups hide large differences: in education, law and social, community and government services, 32.2% of postings required APS overall, but 56.9% did for social and community service workers.</p>
+      <p>The share of postings requiring APS rose from 30.2% in 2021 to 35.6% in 2025. Part of this rise reflects longer postings and changes in where jobs were advertised. Adjusting for these gives an increase of about 1.4 to 5.4 percentage points. The ranking of occupations stayed stable over the five years.</p>
+    </div>
+    <figure class="chart-figure">
+      <figcaption>Job postings requiring APS by year, 2021 to 2025 (%)</figcaption>
+      <div data-figure="by_year"><p class="small">Loading chart…</p></div>
+      <p class="chart-note">≈ marks values read from the report's chart. Source: Bulut et al. (2026), Figure 8.</p>
+    </figure>
+  </section>
+
+  <section class="wrap wide" id="alignment">
+    <h2>5. Profiles and occupations</h2>
+    <div class="wrap" style="margin-left:0">
+      <p>Workers in higher APS profiles were concentrated in occupations where job postings ask for APS more often. Almost half (49.8%) of Canadian adults in the very high profile worked in management or university degree jobs (TEER 0 and 1), compared with 17.1% of adults in the broadly low profile. Adults in the broadly low profile more often worked in TEER 2 to 5 jobs.</p>
+      <p>This comparison is at the occupation level. PIAAC respondents and job postings are not linked, so it does not show whether individual workers' APS matches the demands of their own jobs.</p>
+    </div>
+    <figure class="chart-figure">
+      <figcaption>TEER categories within each APS profile, Canadian workers (%)</figcaption>
+      <div data-figure="teer_profiles"><p class="small">Loading chart…</p></div>
+      <p class="chart-note">Respondents with valid occupation codes only (20.3% of the weighted population excluded). Source: Bulut et al. (2026), Figure 9 and Table 5.</p>
+    </figure>
+  </section>
 </main>
 <!-- footer:start -->
 <footer class="site-footer">
