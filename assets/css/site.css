@@ -179,8 +179,8 @@ td.num, th.num { text-align: right; }
 select { font: inherit; font-size: 0.95rem; padding: 0.4rem 0.6rem; border: 1px solid #b9c0c6; border-radius: 4px; background: #fff; color: var(--ink); min-width: 12rem; }
 
 /* People */
-.person { display: grid; grid-template-columns: 96px 1fr; gap: 1rem; align-items: start; }
-.person img { width: 96px; height: 96px; border-radius: 50%; object-fit: cover; background: var(--tint-grey); }
+.person { display: grid; grid-template-columns: 112px 1fr; gap: 1rem; align-items: start; }
+.person img { width: 112px; height: 112px; border-radius: 10px; object-fit: cover; background: var(--tint-grey); }
 .person h3 { margin: 0.1rem 0 0.15rem; font-size: 1.05rem; }
 .person .role { font-weight: 600; color: var(--accent); font-size: 0.88rem; margin-bottom: 0.25rem; }
 .person p { margin: 0; font-size: 0.92rem; color: var(--ink-2); }
@@ -280,3 +280,8 @@ ul.legend { padding: 0; }
   .hrow { grid-template-columns: 22rem 1fr 3.6rem; }
   .brief-logos { display: flex; justify-content: space-between; align-items: center; margin-top: 1.2rem !important; }
 }
+
+.video-frame video { width: 100%; height: 100%; display: block; }
+.transcript { margin-top: 0.8rem; font-size: 0.95rem; }
+.transcript summary { cursor: pointer; font-weight: 600; color: var(--accent); }
+.transcript p { margin: 0.6rem 0 0; color: var(--ink-2); }

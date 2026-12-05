@@ -27,13 +27,13 @@ async function open(path, opts = {}) {
   const errors = [];
   page.on("pageerror", (e) => errors.push(String(e)));
   page.on("console", (m) => m.type() === "error" && errors.push(m.text()));
-  page.on("requestfailed", (r) => errors.push(`failed: ${r.url()}`));
+  page.on("requestfailed", (r) => { if (!(r.resourceType() === "media" && /ERR_ABORTED/.test(r.failure()?.errorText ?? ""))) errors.push(`failed: ${r.url()}`); }); // browsers abort media preloads by design
   page.on("response", (r) => r.status() >= 400 && errors.push(`${r.status()}: ${r.url()}`));
   await page.goto(BASE + path, { waitUntil: "networkidle" });
   return { page, ctx, errors };
 }
 
-const PAGES = ["index.html", "aps.html", "study.html", "findings.html", "dashboard.html", "implications.html", "briefs.html", "team.html"];
+const PAGES = ["index.html", "aps.html", "project.html", "findings.html", "dashboard.html", "implications.html", "briefs.html", "team.html"];
 for (const p of PAGES) {
   await check(`${p}: no console errors or 404s`, async () => {
     const { errors, ctx } = await open(p);
@@ -85,7 +85,7 @@ await check("dashboard: CSV download name", async () => {
   await ctx.close();
 });
 await check("without JavaScript: content pages keep their text; dashboard explains", async () => {
-  for (const p of ["index.html", "aps.html", "study.html", "implications.html", "team.html"]) {
+  for (const p of ["index.html", "aps.html", "project.html", "implications.html", "team.html"]) {
     const { page, ctx } = await open(p, { js: false });
     const len = (await page.locator("main").innerText()).length;
     await ctx.close();
