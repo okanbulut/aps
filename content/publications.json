@@ -16,6 +16,14 @@
     "status": "available"
   },
   {
+    "type": "video",
+    "title": "What is adaptive problem solving? (explainer video, 75 seconds)",
+    "date": "2026-12-05",
+    "url": "aps.html#video",
+    "status": "available",
+    "note": "With English captions and transcript."
+  },
+  {
     "type": "slides",
     "title": "Identifying adaptive problem-solving profiles to mitigate systemic barriers in Canada's labour market (presentation slides)",
     "authors": "Bulut, O., & Liu, X.",

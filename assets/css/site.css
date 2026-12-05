@@ -280,3 +280,8 @@ ul.legend { padding: 0; }
   .hrow { grid-template-columns: 22rem 1fr 3.6rem; }
   .brief-logos { display: flex; justify-content: space-between; align-items: center; margin-top: 1.2rem !important; }
 }
+
+.video-frame video { width: 100%; height: 100%; display: block; }
+.transcript { margin-top: 0.8rem; font-size: 0.95rem; }
+.transcript summary { cursor: pointer; font-weight: 600; color: var(--accent); }
+.transcript p { margin: 0.6rem 0 0; color: var(--ink-2); }
