@@ -306,3 +306,5 @@ ul.legend { padding: 0; }
 .profile-mini h3 { font-size: 1rem; margin: 0 0 0.25rem; }
 .profile-mini p { margin: 0; font-size: 0.93rem; color: var(--ink-2); }
 .home-about p:last-child { margin-bottom: 0; display: flex; gap: 1.2rem; flex-wrap: wrap; }
+
+.brief-contact { background: var(--tint-grey); padding: 0.7rem 1rem; border-radius: 6px; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
