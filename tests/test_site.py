@@ -97,3 +97,11 @@ def test_no_hyphenated_compounds(page):
     text = " ".join(parse(page).text).replace(OFFICIAL_TITLE, "")
     for word in BANNED:
         assert word not in text.lower(), f"{page.name}: '{word}'"
+
+
+@pytest.mark.parametrize("page", PAGES, ids=lambda p: p.name)
+def test_capital_after_colon(page):
+    """House style: the first word after a colon is capitalised (email addresses excepted)."""
+    text = re.sub(r"\s+", " ", "".join(parse(page).text))
+    bad = [m.group(0) for m in re.finditer(r"\S{0,20}:\s+[a-z][\w.@-]*", text) if "@" not in m.group(0)]
+    assert not bad, f"{page.name}: {bad[:5]}"

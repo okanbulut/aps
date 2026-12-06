@@ -38,13 +38,13 @@ def canada_bar():
     label = ", ".join(f"{n} {x}%" for n, x in zip(NAMES, v))
     return ('<figure class="brief-fig"><figcaption>APS profiles among Canadian adults (%)</figcaption>' + legend()
             + f'<div class="sbars"><div class="srow"><span class="stack tall" role="img" aria-label="Canada: {label}">{segs}</span></div></div>'
-            + '<p class="src">Source: final report, Figure 3. PIAAC Cycle 2, adults aged 16 to 65.</p></figure>')
+            + '<p class="src">Source: Final report, Figure 3. PIAAC Cycle 2, adults aged 16 to 65.</p></figure>')
 
 def figure(kind):
     if kind == "countries": return stacked_countries()
     if kind == "profiles": return canada_bar()
     return hbars("Job postings asking for APS by skill level of the job (TEER), June 2021 to May 2026", TEER,
-                 "Source: final report, Figure 6. ≈ marks values read from the report's chart. TEER: Training, Education, Experience and Responsibilities.",
+                 "Source: Final report, Figure 6. ≈ marks values read from the report's chart. TEER: Training, Education, Experience and Responsibilities.",
                  approx={TEER[2][0], TEER[3][0], TEER[4][0]})
 
 def brief(b):
