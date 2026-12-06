@@ -15,6 +15,7 @@ def head(title, desc, root):
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>{title} · APS profiles</title>
   <meta name="description" content="{desc}">
+  <!-- meta:start --><!-- meta:end -->
   <link rel="icon" href="{root}assets/img/favicon.svg" type="image/svg+xml">
   <link rel="preload" href="{root}assets/fonts/archivo-var.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="{root}assets/css/site.css">

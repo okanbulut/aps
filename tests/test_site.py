@@ -105,3 +105,24 @@ def test_capital_after_colon(page):
     text = re.sub(r"\s+", " ", "".join(parse(page).text))
     bad = [m.group(0) for m in re.finditer(r"\S{0,20}:\s+[a-z][\w.@-]*", text) if "@" not in m.group(0)]
     assert not bad, f"{page.name}: {bad[:5]}"
+
+
+@pytest.mark.parametrize("page", PAGES, ids=lambda p: p.name)
+def test_link_preview_tags(page):
+    text = page.read_text()
+    assert 'property="og:image" content="https://apsprofiles.ca/assets/img/og-card.png"' in text
+    assert 'name="twitter:card" content="summary_large_image"' in text
+    if page.name != "404.html":
+        rel = page.relative_to(ROOT).as_posix()
+        expected = "https://apsprofiles.ca/" + ("" if rel == "index.html" else rel)
+        assert f'<link rel="canonical" href="{expected}">' in text
+
+
+def test_sitemap_lists_every_page():
+    sitemap = (ROOT / "sitemap.xml").read_text()
+    for page in PAGES:
+        rel = page.relative_to(ROOT).as_posix()
+        loc = "https://apsprofiles.ca/" + ("" if rel == "index.html" else rel)
+        assert (f"<loc>{loc}</loc>" in sitemap) == (page.name != "404.html"), rel
+    assert "Sitemap: https://apsprofiles.ca/sitemap.xml" in (ROOT / "robots.txt").read_text()
+    assert (ROOT / "assets/img/og-card.png").exists()

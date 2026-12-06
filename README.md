@@ -8,7 +8,9 @@ The site is published with GitHub Pages at https://apsprofiles.ca/.
 
 Plain HTML, CSS and JavaScript with no build step. Charts use Observable Plot and d3, kept in `assets/js/vendor/`.
 
-- **Shared header and footer:** edit `partials/header.html` or `partials/footer.html`, then run `python scripts/sync_chrome.py`.
+- **Shared header and footer:** edit `partials/header.html` or `partials/footer.html`, then run `python scripts/sync_chrome.py`. The same script writes each page's link preview tags (canonical address, Open Graph, and Twitter card, taken from the page's `<title>` and description) and regenerates `sitemap.xml`, so run it after adding a page or changing a title.
+- **Link preview image:** `assets/img/og-card.png` (1200 by 630) is rendered from `scripts/og_card.html` with `node scripts/build_og_card.mjs` (needs Playwright).
+- **Page not found:** `404.html` uses `<base href="/">` so its links work at any missing address.
 - **Dashboard data:** `python scripts/build_data.py <respondent CSV> data` writes the aggregated JSON in `data/`. The respondent-level CSV is never committed. See `data/README.md` for the method.
 - **Findings charts:** `python scripts/build_findings.py` builds `data/findings.json` from the report's chart workbook.
 - **Policy briefs:** edit `scripts/briefs_content.py`, run `python scripts/build_briefs.py` and `python scripts/sync_chrome.py`, then `node scripts/build_brief_pdfs.mjs` (needs Playwright) to rebuild the two-page PDFs.
