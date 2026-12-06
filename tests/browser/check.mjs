@@ -59,7 +59,7 @@ await check("dashboard: Norway + education shows not released", async () => {
   const { page, ctx } = await open("dashboard.html");
   await page.selectOption("#grp-country", "Norway");
   await page.selectOption("#grp-variable", "education");
-  assert.match(await page.locator("#v-groups").innerText(), /not released by this country/);
+  assert.match(await page.locator("#v-groups").innerText(), /not released by this country/i);
   await ctx.close();
 });
 await check("dashboard: small groups are labelled", async () => {

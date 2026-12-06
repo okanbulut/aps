@@ -19,7 +19,7 @@ def stacked_countries():
         rows.append(f'<div class="srow{" hl" if c == "Canada" else ""}"><span class="lab">{c}</span>'
                     f'<span class="stack" role="img" aria-label="{c}: {label}">{segs}</span></div>')
     return ('<figure class="brief-fig"><figcaption>APS profiles by country (% of adults)</figcaption>' + legend()
-            + '<div class="sbars">' + "".join(rows) + '</div><p class="src">Source: final report, Figure 3. PIAAC Cycle 2, adults aged 16 to 65 with scores on all eleven APS indicators.</p></figure>')
+            + '<div class="sbars">' + "".join(rows) + '</div><p class="src">Source: Final report, Figure 3. PIAAC Cycle 2, adults aged 16 to 65 with scores on all eleven APS indicators.</p></figure>')
 
 def hbars(title, rows, src, approx=()):
     out = []
@@ -33,13 +33,13 @@ TEER = [("Management (TEER 0)", 58.7), ("University degree (TEER 1)", 47.5), ("C
 
 BRIEFS = [
  dict(slug="profiles-not-scores", n=1, audience="For policymakers",
-  title="Beyond a single score: adaptive problem solving profiles and adult skills policy",
+  title="Beyond a single score: Adaptive problem solving profiles and adult skills policy",
   short="Beyond a single score",
-  desc="Policy brief for policymakers: what four adaptive problem solving profiles mean for adult skills policy in Canada.",
+  desc="Policy brief for policymakers: What four adaptive problem solving profiles mean for adult skills policy in Canada.",
   key="Adaptive problem solving (APS) is better understood as a set of different profiles than as one score. One in five Canadian adults is in a broadly low profile, and Canada trails Finland, Japan, and Norway. APS was linked to how well people's skills fit their jobs, and employers ask for it unevenly. Policy should aim to align people, tasks, and technology, not simply to raise scores.",
   glance=[("21.7%", "of Canadian adults in the broadly low APS profile"), ("9.5%", "in the very high profile, the smallest share of the six countries"), ("30.2% → 35.6%", "of Canadian job postings asking for APS, 2021 to 2025")],
   found=[
-   ("Four profiles, not one scale.", "Across six countries, adults fell into four APS profiles: broadly low, near average with a social weakness, broadly high, and very high. They differ in their pattern of strengths, not only in overall level."),
+   ("Four profiles, not one scale.", "Across six countries, adults fell into four APS profiles: Broadly low, near average with a social weakness, broadly high, and very high. They differ in their pattern of strengths, not only in overall level."),
    ("Canada has more adults at the low end than top performers.", "Just over half of Canadian adults (50.9%) were in the broadly high profile. But Canada had a larger broadly low share than Finland, Japan, and Norway, the largest near average share, and the smallest very high share of the six countries."),
    ("Some groups are more often in the broadly low profile.", "Adults born outside Canada (25.5% vs 19.4% of those born in Canada) and Indigenous respondents (28.0% vs 20.8%) were more often in the broadly low profile. Men and women had similar distributions."),
    ("APS was linked to work and health outcomes.", "Profile membership was among the most important predictors of problem solving at work, skills match, qualification match, current work situation, and general health, but not of employment status, life satisfaction, or social trust."),
@@ -57,9 +57,9 @@ BRIEFS = [
   limits="These are patterns of association, not causes, and prediction accuracy was modest. Profiles were estimated for adults with scores on all eleven indicators, about a third of PIAAC respondents. Job postings were labelled by AI models without a human check, so exact percentages may be too high; differences between occupations are more reliable. The study does not directly show that APS differences are systemic barriers.",
  ),
  dict(slug="teaching-aps", n=2, audience="For educators and training providers",
-  title="Teaching for adaptive problem solving: one approach does not fit every learner",
+  title="Teaching for adaptive problem solving: One approach does not fit every learner",
   short="Teaching for adaptive problem solving",
-  desc="Policy brief for educators and training providers: how four adaptive problem solving profiles can inform teaching and training.",
+  desc="Policy brief for educators and training providers: How four adaptive problem solving profiles can inform teaching and training.",
   key="Learners with similar overall problem solving scores can need very different support. Our study found four adaptive problem solving (APS) profiles with distinct strengths and weaknesses. Training providers could pilot approaches matched to these profiles, use labour market demand to decide where APS matters most, and give explicit attention to the metacognitive side of problem solving.",
   glance=[("4", "distinct APS profiles across six countries"), ("11", "APS indicators estimated for each adult, instead of one score"), ("21.7%", "of Canadian adults in the broadly low profile")],
   found=[
@@ -80,9 +80,9 @@ BRIEFS = [
   limits="The profiles suggest hypotheses about training; the study did not test any intervention. It is not yet known whether profiles change over time or whether training can move people between them. Profiles were estimated for adults with scores on all eleven indicators, about a third of PIAAC respondents.",
  ),
  dict(slug="people-tasks-technology", n=3, audience="For employers and labour market analysts",
-  title="Matching people, tasks, and technology: where Canadian jobs ask for adaptive problem solving",
+  title="Matching people, tasks, and technology: Where Canadian jobs ask for adaptive problem solving",
   short="Matching people, tasks, and technology",
-  desc="Policy brief for employers and labour market analysts: where Canadian job postings ask for adaptive problem solving and what it means for job design.",
+  desc="Policy brief for employers and labour market analysts: Where Canadian job postings ask for adaptive problem solving and what it means for job design.",
   key="Demand for adaptive problem solving (APS) in Canadian job postings rises with the skill level of the job and varies widely within occupational groups. Workers in higher APS profiles are concentrated in the jobs that ask for it most. What matters may be less how strong a problem solver someone is than whether their abilities fit the job, and how work and technology are organised around them.",
   glance=[("16.2 million", "Canadian job postings analysed, 2021 to 2026"), ("58.7% vs 10.0%", "of management postings vs postings needing no formal education asked for APS"), ("56.9%", "of social and community service worker postings asked for APS, against 32.2% in their broad group")],
   found=[

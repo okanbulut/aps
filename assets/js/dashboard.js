@@ -61,7 +61,7 @@ export function viewGroups(el, country, variable, note) {
   const meta = groups.variables.find((v) => v.id === variable);
   const rows = groups.rows.filter((r) => r.country === country && r.variable === variable);
   if (rows.every((r) => r.status === "not_released")) {
-    el.innerHTML = `<div class="callout grey"><p><strong>${meta.label}: not released by this country.</strong> ${country}'s public-use PIAAC file does not include this variable. Choose another country or variable.</p></div>`;
+    el.innerHTML = `<div class="callout grey"><p><strong>${meta.label}: Not released by this country.</strong> ${country}'s public-use PIAAC file does not include this variable. Choose another country or variable.</p></div>`;
     note.textContent = "";
     return;
   }
