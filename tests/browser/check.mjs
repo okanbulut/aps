@@ -24,6 +24,8 @@ async function check(name, fn) {
 async function open(path, opts = {}) {
   const ctx = await browser.newContext({ viewport: { width: opts.width ?? 1280, height: 900 }, javaScriptEnabled: opts.js ?? true, acceptDownloads: true });
   const page = await ctx.newPage();
+  // Stub the Cloudflare visitor counter so checks run offline and do not count as visits.
+  await ctx.route("**/static.cloudflareinsights.com/**", r => r.fulfill({ status: 200, contentType: "text/javascript", body: "" }));
   const errors = [];
   page.on("pageerror", (e) => errors.push(String(e)));
   page.on("console", (m) => m.type() === "error" && errors.push(m.text()));
