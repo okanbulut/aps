@@ -126,3 +126,8 @@ def test_sitemap_lists_every_page():
         assert (f"<loc>{loc}</loc>" in sitemap) == (page.name != "404.html"), rel
     assert "Sitemap: https://apsprofiles.ca/sitemap.xml" in (ROOT / "robots.txt").read_text()
     assert (ROOT / "assets/img/og-card.png").exists()
+
+
+@pytest.mark.parametrize("page", PAGES, ids=lambda p: p.name)
+def test_visitor_counter(page):
+    assert page.read_text().count("static.cloudflareinsights.com/beacon.min.js") == 1

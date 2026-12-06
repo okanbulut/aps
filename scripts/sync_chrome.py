@@ -21,6 +21,9 @@ def pages():
 SITE = "https://apsprofiles.ca/"
 SITE_NAME = "APS profiles"
 CARD = SITE + "assets/img/og-card.png"
+# Cloudflare Web Analytics (cookieless page view counts; dashboard in Okan's Cloudflare account)
+ANALYTICS = ("<script type=\"module\" src=\"https://static.cloudflareinsights.com/beacon.min.js\" "
+             "data-cf-beacon='{\"token\": \"fc57b693cb0c42b9bb049d062901ec6f\"}'></script>")
 CARD_ALT = "Adaptive problem solving profiles in Canada's labour market: Four profiles of Canadian adults, 21.7%, 17.9%, 50.9%, and 9.5%"
 
 
@@ -51,6 +54,7 @@ def render_meta(page: Path, text: str) -> str:
         f'<meta property="og:image:alt" content="{a(CARD_ALT)}">',
         '<meta property="og:locale" content="en_CA">',
         '<meta name="twitter:card" content="summary_large_image">',
+        ANALYTICS,
     ]
     return "".join("  " + l + "\n" for l in lines) + "  "
 
